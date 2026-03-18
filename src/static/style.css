@@ -1,0 +1,679 @@
+/* ============================================================
+   Finance Tracker — Dashboard Stylesheet
+   No gradients, no animations, no transitions, no shadows.
+   Bloomberg meets FT: data-dense, instantly scannable.
+   ============================================================ */
+
+/* ---- Reset & Base ---------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #111;
+  background: #fff;
+  min-height: 100vh;
+}
+
+/* ---- Layout container ------------------------------------ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---- Typography ------------------------------------------ */
+h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: #111;
+}
+
+h2.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* ---- Number formatting ----------------------------------- */
+.num {
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+.pos { color: #16a34a; }
+.neg { color: #dc2626; }
+.neu { color: #111; }
+
+/* ---- Header ---------------------------------------------- */
+#site-header {
+  border-bottom: 2px solid #111;
+  padding: 12px 0 10px;
+  margin-bottom: 16px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  flex: 0 0 auto;
+}
+
+.header-meta {
+  flex: 1 1 auto;
+  font-size: 12px;
+  color: #555;
+}
+
+.header-meta span {
+  margin-right: 12px;
+}
+
+.header-controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- Verdict badge --------------------------------------- */
+.verdict-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.verdict-badge.risk-on  { background: #16a34a; }
+.verdict-badge.risk-off { background: #dc2626; }
+.verdict-badge.neutral  { background: #b45309; }
+
+/* ---- Refresh button -------------------------------------- */
+#btn-refresh {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 3px 10px;
+  border: 1px solid #999;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+#btn-refresh:disabled {
+  color: #aaa;
+  border-color: #ddd;
+  cursor: not-allowed;
+}
+
+/* ---- Language toggle ------------------------------------ */
+.lang-toggle {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid #999;
+  background: #f5f5f5;
+  color: #333;
+  cursor: pointer;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+/* ---- Status bar ------------------------------------------ */
+#status-bar {
+  font-size: 12px;
+  color: #555;
+  padding: 4px 0 8px;
+  min-height: 20px;
+}
+
+#status-bar.error {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+/* ---- Executive Summary ----------------------------------- */
+#executive-summary {
+  border: 1px solid #e5e5e5;
+  border-left: 3px solid #111;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+#executive-summary .summary-headline {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+#executive-summary .summary-bullets {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  color: #333;
+}
+
+#executive-summary .summary-bullets li {
+  margin-bottom: 2px;
+}
+
+#executive-summary .summary-text {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ---- Section descriptions -------------------------------- */
+.section-desc {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.5;
+  margin: -4px 0 8px;
+  max-width: 600px;
+}
+
+/* ---- Verdict hint ---------------------------------------- */
+.verdict-hint {
+  font-size: 11px;
+  color: #666;
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .verdict-hint {
+    display: inline;
+  }
+}
+
+/* ---- Section wrapper ------------------------------------- */
+.section {
+  margin-bottom: 16px;
+}
+
+/* ---- 2-column grid --------------------------------------- */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.grid-3col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---- Market tables --------------------------------------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table thead tr {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.data-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #666;
+  padding: 4px 6px 4px 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table th.right,
+.data-table td.right {
+  text-align: right;
+  padding-right: 0;
+  padding-left: 6px;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.data-table td {
+  padding: 5px 6px 5px 0;
+  vertical-align: middle;
+}
+
+.data-table .symbol {
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-size: 11px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.data-table .name-col {
+  font-weight: 500;
+  color: #111;
+}
+
+/* Volume cell */
+.vol {
+  font-size: 11px;
+  color: #888;
+}
+
+/* ---- Risk Dashboard -------------------------------------- */
+#risk-section {
+  margin-bottom: 16px;
+}
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: #e5e5e5;
+  border: 1px solid #e5e5e5;
+}
+
+.risk-card {
+  background: #fff;
+  padding: 10px 12px;
+}
+
+.risk-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.risk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.risk-dot.low      { background: #16a34a; }
+.risk-dot.medium   { background: #b45309; }
+.risk-dot.high     { background: #dc2626; }
+.risk-dot.critical { background: #7c3aed; }
+.risk-dot.na       { background: #d1d5db; }
+
+.risk-signal-name {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.risk-value {
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #111;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.risk-severity-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-bottom: 4px;
+}
+
+.risk-severity-tag.low      { background: #dcfce7; color: #15803d; }
+.risk-severity-tag.medium   { background: #fef3c7; color: #92400e; }
+.risk-severity-tag.high     { background: #fee2e2; color: #b91c1c; }
+.risk-severity-tag.critical { background: #ede9fe; color: #5b21b6; }
+.risk-severity-tag.na       { background: #f3f4f6; color: #6b7280; }
+
+.risk-desc {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.risk-context {
+  font-size: 11px;
+  color: #999;
+  line-height: 1.4;
+  margin-top: 6px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 6px;
+}
+
+/* ---- Market Insights ------------------------------------- */
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #e5e5e5;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 8px;
+}
+
+.insight-card {
+  background: #fff;
+  padding: 10px 12px;
+}
+
+.insight-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.insight-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.insight-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 2px;
+}
+
+.insight-detail {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.insight-context {
+  font-size: 11px;
+  color: #999;
+  line-height: 1.4;
+  margin-top: 6px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 6px;
+}
+
+.insight-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.insight-dot.normal   { background: #16a34a; }
+.insight-dot.watch    { background: #b45309; }
+.insight-dot.alert    { background: #dc2626; }
+.insight-dot.neutral  { background: #6b7280; }
+
+/* ---- Reading Guide --------------------------------------- */
+.reading-tip {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.reading-tip:last-child {
+  border-bottom: none;
+}
+
+.reading-tip-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 2px;
+}
+
+.reading-tip-body {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Macro & CB rates ------------------------------------ */
+.macro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.macro-table tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.macro-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.macro-table td {
+  padding: 5px 0;
+}
+
+.macro-table td:last-child {
+  text-align: right;
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.macro-table .delta-cell {
+  text-align: right;
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+/* ---- Prediction Markets ---------------------------------- */
+.prediction-list {
+  list-style: none;
+}
+
+.prediction-item {
+  display: grid;
+  grid-template-columns: 1fr 120px 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+}
+
+.prediction-item:last-child {
+  border-bottom: none;
+}
+
+.prediction-question {
+  color: #111;
+  line-height: 1.3;
+}
+
+.prediction-bar-wrap {
+  height: 10px;
+  background: #f0f0f0;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.prediction-bar-fill {
+  height: 100%;
+  background: #374151;
+  border-radius: 1px;
+}
+
+.prediction-pct {
+  font-family: "SF Mono", "Menlo", "Monaco", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: #111;
+}
+
+.prediction-volume {
+  font-size: 11px;
+  color: #888;
+}
+
+/* ---- Yield Curve status ---------------------------------- */
+.yield-status {
+  font-size: 12px;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* ---- Empty / no-data state ------------------------------- */
+.no-data {
+  font-size: 12px;
+  color: #aaa;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* ---- Loading skeleton ------------------------------------ */
+.loading-text {
+  font-size: 13px;
+  color: #888;
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* ---- Footer ---------------------------------------------- */
+#site-footer {
+  border-top: 1px solid #e5e5e5;
+  margin-top: 24px;
+  padding: 12px 0 20px;
+  font-size: 11px;
+  color: #888;
+  line-height: 1.7;
+}
+
+#site-footer strong {
+  color: #555;
+  font-weight: 600;
+}
+
+/* ---- Divider --------------------------------------------- */
+.section-divider {
+  border: none;
+  border-top: 1px solid #e5e5e5;
+  margin: 4px 0 16px;
+}
+
+/* ---- Stablecoin peg deviation ---------------------------- */
+.peg-ok   { color: #16a34a; }
+.peg-warn { color: #b45309; }
+.peg-off  { color: #dc2626; }
+
+/* ============================================================
+   Responsive — single column on mobile
+   ============================================================ */
+@media (max-width: 768px) {
+  .grid-2col,
+  .grid-3col {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .risk-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h1 { font-size: 16px; }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .prediction-item {
+    grid-template-columns: 1fr 80px 40px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .risk-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-value {
+    font-size: 17px;
+  }
+}
+
+/* ============================================================
+   Print — keep backgrounds but strip colors where needed
+   ============================================================ */
+@media print {
+  body {
+    font-size: 11px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  #btn-refresh,
+  #status-bar {
+    display: none;
+  }
+
+  .verdict-badge.risk-on  { background: #000 !important; color: #fff !important; }
+  .verdict-badge.risk-off { background: #000 !important; color: #fff !important; }
+  .verdict-badge.neutral  { background: #555 !important; color: #fff !important; }
+
+  .grid-2col,
+  .grid-3col {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .risk-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  a { text-decoration: none; color: inherit; }
+}

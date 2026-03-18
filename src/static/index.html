@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Finance Tracker — daily market intelligence briefing for finance professionals." />
+  <title>Finance Tracker</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- ================================================================
+         HEADER
+         ================================================================ -->
+    <header id="site-header">
+      <div class="header-inner">
+        <button id="btn-lang" class="lang-toggle" type="button" aria-label="Toggle language">EN</button>
+        <div class="header-title">
+          <h1 data-i18n="appTitle">글로벌 금융 트래커</h1>
+        </div>
+        <div class="header-meta">
+          <span id="header-date">—</span>
+          <span id="header-updated">Last updated: —</span>
+        </div>
+        <div class="header-controls">
+          <span id="verdict-badge" class="verdict-badge neutral" aria-label="Market verdict">NEUTRAL</span>
+          <span id="verdict-hint" class="verdict-hint"></span>
+          <button id="btn-refresh" type="button" aria-label="Refresh data" data-i18n="refresh">새로고침</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Status bar -->
+    <div id="status-bar" role="status" aria-live="polite"></div>
+
+    <!-- ================================================================
+         EXECUTIVE SUMMARY
+         ================================================================ -->
+    <section id="executive-summary" class="section" aria-label="Executive summary">
+      <h2 class="section-label" data-i18n="execSummary">오늘의 시장 요약</h2>
+      <div id="summary-content" class="loading-text">로딩 중&hellip;</div>
+    </section>
+
+    <!-- ================================================================
+         MARKET GRID — Indices + Commodities
+         ================================================================ -->
+    <div class="grid-2col">
+
+      <section class="section" aria-label="Equity indices">
+        <h2 class="section-label" data-i18n="indices">주요 지수</h2>
+        <p class="section-desc" data-i18n="descIndices">미국 주식시장의 전반적인 건강 상태를 보여주는 대표 지수입니다. 전반적인 하락은 시장 전체에 매도 압력이 높아지고 있음을 의미합니다.</p>
+        <div id="indices-content">
+          <table class="data-table" aria-label="Equity indices prices">
+            <thead>
+              <tr>
+                <th data-i18n="thName">종목명</th>
+                <th class="right" data-i18n="thPrice">현재가</th>
+                <th class="right" data-i18n="thChg">변동</th>
+                <th class="right" data-i18n="thChgPct">변동률</th>
+              </tr>
+            </thead>
+            <tbody id="indices-body">
+              <tr><td colspan="4" class="no-data">로딩 중&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Commodities">
+        <h2 class="section-label" data-i18n="commodities">원자재</h2>
+        <p class="section-desc" data-i18n="descCommodities">전 세계적으로 거래되는 실물 자산입니다. 금은 불확실성이 높을 때 안전자산으로 가격이 오르는 경향이 있으며, 유가는 인플레이션과 에너지 비용에 직접적인 영향을 줍니다.</p>
+        <table class="data-table" aria-label="Commodity prices">
+          <thead>
+            <tr>
+              <th data-i18n="thName">종목명</th>
+              <th class="right" data-i18n="thPrice">현재가</th>
+              <th class="right" data-i18n="thChg">변동</th>
+              <th class="right" data-i18n="thChgPct">변동률</th>
+            </tr>
+          </thead>
+          <tbody id="commodities-body">
+            <tr><td colspan="4" class="no-data">로딩 중&hellip;</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div><!-- /.grid-2col -->
+
+    <!-- ================================================================
+         SECOND ROW — Crypto + Forex
+         ================================================================ -->
+    <div class="grid-2col">
+
+      <section class="section" aria-label="Cryptocurrency">
+        <h2 class="section-label" data-i18n="crypto">암호화폐</h2>
+        <p class="section-desc" data-i18n="descCrypto">디지털 화폐입니다. 비트코인이 시장을 주도하며, BTC가 하락하면 대부분의 알트코인도 함께 하락합니다. 24시간 변동률은 최근 24시간 기준입니다.</p>
+        <table class="data-table" aria-label="Cryptocurrency prices">
+          <thead>
+            <tr>
+              <th data-i18n="thName">종목명</th>
+              <th class="right" data-i18n="thPrice">현재가</th>
+              <th class="right" data-i18n="th24h">24시간</th>
+            </tr>
+          </thead>
+          <tbody id="crypto-body">
+            <tr><td colspan="3" class="no-data">로딩 중&hellip;</td></tr>
+          </tbody>
+        </table>
+        <div id="crypto-meta" class="yield-status"></div>
+      </section>
+
+      <section class="section" aria-label="Forex">
+        <h2 class="section-label" data-i18n="forex">외환</h2>
+        <p class="section-desc" data-i18n="descForex">주요 통화 환율입니다. 달러 인덱스(DXY)가 상승하면 달러 강세를 의미하며, 수입에는 유리하지만 수출과 신흥국 경제에는 부담이 됩니다.</p>
+        <table class="data-table" aria-label="Foreign exchange rates">
+          <thead>
+            <tr>
+              <th data-i18n="thPair">통화쌍</th>
+              <th class="right" data-i18n="thRate">환율</th>
+              <th class="right" data-i18n="thChgPct">변동률</th>
+            </tr>
+          </thead>
+          <tbody id="forex-body">
+            <tr><td colspan="3" class="no-data">로딩 중&hellip;</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div><!-- /.grid-2col -->
+
+    <!-- ================================================================
+         RISK DASHBOARD
+         ================================================================ -->
+    <section id="risk-section" class="section" aria-label="Risk dashboard">
+      <h2 class="section-label" data-i18n="riskDashboard">리스크 대시보드</h2>
+      <p class="section-desc" data-i18n="descRisk">주식, 심리, 채권, 암호화폐 시장의 주요 스트레스 지표입니다. 초록 = 안정, 주황 = 주의, 빨강 = 위험 상승. 이 지표들을 종합하여 상단의 시장 판단이 결정됩니다.</p>
+      <div id="risk-grid" class="risk-grid">
+        <!-- Populated by JS -->
+        <div class="risk-card">
+          <div class="loading-text" style="padding:16px 0;text-align:left;font-size:12px;">로딩 중&hellip;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MARKET INSIGHTS — Correlation analysis + Pro tips
+         ================================================================ -->
+    <section id="insights-section" class="section" aria-label="Market insights">
+      <h2 class="section-label" data-i18n="marketInsights">시장 인사이트</h2>
+      <p class="section-desc" data-i18n="descInsights">현재 데이터를 바탕으로 자산 간 상관관계와 이상 신호를 자동으로 분석합니다. 월스트리트 포트폴리오 매니저들이 매일 아침 확인하는 핵심 관계들입니다.</p>
+      <div id="insights-grid" class="insights-grid">
+        <div class="loading-text" style="font-size:12px;">로딩 중&hellip;</div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         READING GUIDE — Pro tips
+         ================================================================ -->
+    <section id="reading-guide" class="section" aria-label="Reading guide">
+      <h2 class="section-label" data-i18n="readingGuide">데이터 읽는 법</h2>
+      <div id="reading-guide-content"></div>
+    </section>
+
+    <!-- ================================================================
+         MACRO INDICATORS + CENTRAL BANK RATES
+         ================================================================ -->
+    <div class="grid-2col">
+
+      <section class="section" aria-label="Macro indicators">
+        <h2 class="section-label" data-i18n="macroIndicators">거시경제 지표</h2>
+        <p class="section-desc" data-i18n="descMacro">미국 연방준비제도(Fed)의 주요 경제 데이터입니다. 이 수치들이 금리 결정과 시장 방향을 좌우합니다. 변동 열은 이전 발표 대비 변화량을 나타냅니다.</p>
+        <table class="macro-table" aria-label="Macroeconomic indicators">
+          <tbody id="macro-body">
+            <tr><td colspan="3" class="no-data">로딩 중&hellip;</td></tr>
+          </tbody>
+        </table>
+        <div id="yield-curve-status" class="yield-status"></div>
+      </section>
+
+      <section class="section" aria-label="Central bank rates">
+        <h2 class="section-label" data-i18n="centralBankRates">주요국 기준금리</h2>
+        <p class="section-desc" data-i18n="descCentralBank">각국 중앙은행이 설정하는 기준금리입니다. 금리 인상은 경제 성장 둔화와 통화 강세를, 금리 인하는 대출·소비 촉진을 의미합니다. 금리 변경은 통화정책 전환의 신호입니다.</p>
+        <table class="macro-table" aria-label="Central bank policy rates">
+          <tbody id="cb-rates-body">
+            <tr><td colspan="3" class="no-data">로딩 중&hellip;</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div><!-- /.grid-2col -->
+
+    <!-- ================================================================
+         ENERGY PRICES (trade.energy)
+         ================================================================ -->
+    <section class="section" aria-label="Energy prices">
+      <h2 class="section-label" data-i18n="energy">에너지</h2>
+      <p class="section-desc" data-i18n="descEnergy">에너지 원자재 가격은 인플레이션, 운송 비용, 기업 수익에 직접적인 영향을 미칩니다. 유가 상승은 향후 물가 상승 압력을 시사합니다.</p>
+      <div class="grid-3col">
+        <div>
+          <table class="data-table" aria-label="Energy commodity prices">
+            <thead>
+              <tr>
+                <th data-i18n="thCommodity">에너지원</th>
+                <th class="right" data-i18n="thPrice">현재가</th>
+                <th class="right" data-i18n="thChgPct">변동률</th>
+              </tr>
+            </thead>
+            <tbody id="energy-body">
+              <tr><td colspan="3" class="no-data">로딩 중&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="sectors-col">
+          <!-- Sectors table (optional) -->
+        </div>
+        <div id="stablecoin-col">
+          <!-- Stablecoin peg (optional) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PREDICTION MARKETS
+         ================================================================ -->
+    <section class="section" aria-label="Prediction markets">
+      <h2 class="section-label" data-i18n="predictionMkts">예측 시장</h2>
+      <p class="section-desc" data-i18n="descPredictions">실제 돈이 걸린 예측 시장으로, 참가자들이 미래 이벤트에 베팅합니다. 높은 확률 = 시장 참가자들이 해당 이벤트 발생 가능성이 높다고 판단합니다. Polymarket 기반.</p>
+      <ul id="predictions-list" class="prediction-list" aria-label="Prediction market probabilities">
+        <li class="prediction-item">
+          <span class="no-data">로딩 중&hellip;</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer id="site-footer">
+      <div><strong data-i18n="dataSources">데이터 출처:</strong> Yahoo Finance, CoinGecko, FRED, BIS, Polymarket</div>
+      <div id="footer-updated">Last updated: —</div>
+    </footer>
+
+  </div><!-- /.container -->
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
